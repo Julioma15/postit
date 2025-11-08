@@ -7,51 +7,42 @@ import AddNoteModal from '../../components/AddNoteModal'
 
 const NoteScreen = () => {
   const [notes, setNotes] = useState([
-    {id: 1, title: "Universidad", text: "- Examen de dinamica"},
+    {id: 1, text: "- Examen de dinamica"},
   ])
 
   const [modalVisible, setModalVisible] = useState(false)
-  // Estados separados para título y contenido
-  const [newNoteTitle, setNewNoteTitle] = useState('')
+  // eliminado state para título; solo contenido
   const [newNoteContent, setNewNoteContent] = useState('')
 
   const addNewNote = () => {
-    // Validación: ambos campos deben tener texto
-    if (newNoteTitle.trim() === '' || newNoteContent.trim() === '') return
+    // Validación: campo de contenido debe tener texto
+    if (newNoteContent.trim() === '') return
     setNotes((prevNotes) => [
       ...prevNotes,
       {
         id: Date.now().toString(),
-        title: newNoteTitle,
         text: newNoteContent
       }
     ])
-    setNewNoteTitle('')
     setNewNoteContent('')
     setModalVisible(false)
   }
 
   return (
     <View style={styles.container}>
-      {/* NotesList muestra el título y el contenido */}
+      {/* NotesList muestra solo el contenido ahora */}
       <NotesList notes={notes} />
       <TouchableOpacity style={styles.addbtn} onPress={() => setModalVisible(true)}>
         <Text style={styles.addbtnText}>Agregar</Text>
       </TouchableOpacity>
-      {/*Aqui esta el modal */}
+      {/* Aqui esta el modal (solo contenido) */}
       <AddNoteModal
-      modalVisible={modalVisible}
-      setModalVisible={setModalVisible}
-      //newNote
-      newNoteTitle={newNoteTitle}
-      newNoteContent={newNoteContent}
-      //setNewNote
-      setNewNoteTitle={setNewNoteTitle}
-      setNewNoteContent={setNewNoteContent}
-
-      addNewNote={addNewNote}
-
-      ></AddNoteModal>
+        modalVisible={modalVisible}
+        setModalVisible={setModalVisible}
+        newNoteContent={newNoteContent}
+        setNewNoteContent={setNewNoteContent}
+        addNewNote={addNewNote}
+      />
     </View>
   )
 }
